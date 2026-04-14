@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f2f5;
+      font-family: sans-serif;
+    }
+
+    .calculator {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 32px;
+      width: 320px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 24px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      border-color: #4f86f7;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .btn-add      { background: #4f86f7; color: #fff; }
+    .btn-add:hover { background: #3a6fd8; }
+
+    .btn-sub      { background: #ff6b6b; color: #fff; }
+    .btn-sub:hover { background: #e05555; }
+
+    .result {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #222;
+      min-height: 2rem;
+    }
+
+    .error { color: #e05555; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>Simple Calculator</h1>
+
+    <label for="numA">First Number</label>
+    <input type="number" id="numA" placeholder="0" />
+
+    <label for="numB">Second Number</label>
+    <input type="number" id="numB" placeholder="0" />
+
+    <div class="buttons">
+      <button class="btn-add" onclick="calculate('add')">+ Add</button>
+      <button class="btn-sub" onclick="calculate('subtract')">&#8722; Subtract</button>
+    </div>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculate(op) {
+      const a = parseFloat(document.getElementById('numA').value);
+      const b = parseFloat(document.getElementById('numB').value);
+      const resultEl = document.getElementById('result');
+
+      if (isNaN(a) || isNaN(b)) {
+        resultEl.innerHTML = '<span class="error">Please enter valid numbers.</span>';
+        return;
+      }
+
+      const result = op === 'add' ? a + b : a - b;
+      const symbol = op === 'add' ? '+' : '−';
+      resultEl.textContent = `${a} ${symbol} ${b} = ${result}`;
+    }
+  </script>
+</body>
+</html>
